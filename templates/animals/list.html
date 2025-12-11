@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Тваринки{% endblock %}
+
+{% block content %}
+    <div style="display:flex; justify-content: space-between; align-items: center;">
+        <h2>Список тваринок</h2>
+        <a href="{{ url_for('animals_web.create_animal') }}" class="btn btn-primary">+ Додати тваринку</a>
+    </div>
+
+    {% if animals %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Ім’я</th>
+                    <th>Порода</th>
+                    <th>Вік</th>
+                    <th>Притулок</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for animal in animals %}
+                <tr>
+                    <td>{{ animal.name }}</td>
+                    <td>{{ animal.breed }}</td>
+                    <td>{{ animal.age }}</td>
+                    <td>{{ animal.shelter_name }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('animals_web.view_animal', animal_id=animal.id) }}" class="btn btn-secondary">Переглянути</a>
+                        <a href="{{ url_for('animals_web.edit_animal', animal_id=animal.id) }}" class="btn btn-primary">Редагувати</a>
+
+                        <form class="inline" method="post" action="{{ url_for('animals_web.delete_animal', animal_id=animal.id) }}">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Видалити тваринку?')">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Поки що немає жодної тваринки.</p>
+    {% endif %}
+{% endblock %}

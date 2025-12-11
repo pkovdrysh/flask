@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ animal.name }}{% endblock %}
+
+{% block content %}
+    <h2>{{ animal.name }}</h2>
+
+    <p><strong>Порода:</strong> {{ animal.breed }}</p>
+    <p><strong>Вік:</strong> {{ animal.age }} років</p>
+    <p><strong>Притулок:</strong> {{ shelter.name }}</p>
+
+    <div class="meta">
+        Створено: {{ animal.created_at }}<br>
+        Оновлено: {{ animal.updated_at }}
+    </div>
+
+    <p style="margin-top: 24px;">
+        <a href="{{ url_for('animals_web.list_animals') }}" class="btn btn-secondary">← Назад до списку</a>
+        <a href="{{ url_for('animals_web.edit_animal', animal_id=animal.id) }}" class="btn btn-primary">Редагувати</a>
+    </p>
+
+    <form class="inline" method="post" action="{{ url_for('animals_web.delete_animal', animal_id=animal.id) }}">
+        <button type="submit" class="btn btn-danger" onclick="return confirm('Видалити тваринку?')">Видалити</button>
+    </form>
+{% endblock %}

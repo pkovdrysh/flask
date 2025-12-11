@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+    <h2>Вітаємо у системі керування притулком для тваринок 🐾</h2>
+
+    <p>
+        Це простий навчальний застосунок, де ви можете переглядати,
+        створювати та керувати інформацією про притулки та тваринок.
+    </p>
+
+    <div style="margin-top: 24px;">
+        <a href="{{ url_for('shelters_web.list_shelters') }}" class="btn btn-primary" style="margin-right: 12px;">
+            Переглянути притулки
+        </a>
+
+        <a href="{{ url_for('animals_web.list_animals') }}" class="btn btn-secondary">
+            Переглянути тваринок
+        </a>
+    </div>
+{% endblock %}

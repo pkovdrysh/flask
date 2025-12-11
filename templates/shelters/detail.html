@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Притулок {{ shelter.name }}{% endblock %}
+
+{% block content %}
+    <h2>Притулок: {{ shelter.name }}</h2>
+
+    <p><strong>Адреса:</strong> {{ shelter.address }}</p>
+    <p>
+        <strong>Заповненість:</strong>
+        {{ shelter.occupied }} / {{ shelter.capacity }}
+        {% if shelter.occupied >= shelter.capacity %}
+            <span class="tag tag-full">немає місць</span>
+        {% else %}
+            <span class="tag">є місця</span>
+        {% endif %}
+    </p>
+
+    <div class="meta">
+        Створено: {{ shelter.created_at }}<br>
+        Оновлено: {{ shelter.updated_at }}
+    </div>
+
+    <h3 style="margin-top: 24px;">Тваринки в цьому притулку</h3>
+
+    {% if animals %}
+        <ul>
+            {% for animal in animals %}
+                <li>
+                    {{ animal.name }} ({{ animal.breed }}, {{ animal.age }} років)
+                    <!-- якщо колись зʼявиться HTML-сторінка тваринки -->
+                    <!-- <a href="{{ url_for('animals_web.view_animal', animal_id=animal.id) }}">переглянути</a> -->
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>У цьому притулку поки немає жодної тваринки.</p>
+    {% endif %}
+
+    <p style="margin-top: 24px;">
+        <a href="{{ url_for('shelters_web.list_shelters') }}" class="btn btn-secondary">← Назад до списку</a>
+        <a href="{{ url_for('shelters_web.edit_shelter', shelter_id=shelter.id) }}" class="btn btn-primary">Редагувати</a>
+    </p>
+
+    <form class="inline" method="post" action="{{ url_for('shelters_web.delete_shelter', shelter_id=shelter.id) }}">
+        <button type="submit" class="btn btn-danger" onclick="return confirm('Точно видалити цей притулок?')">
+            Видалити притулок
+        </button>
+    </form>
+{% endblock %}

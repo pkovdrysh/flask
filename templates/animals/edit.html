@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Редагувати {{ animal.name }}{% endblock %}
+
+{% block content %}
+    <h2>Редагувати тваринку</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+
+        <div class="field">
+            <label>Ім’я</label>
+            <input type="text" name="name" value="{{ animal.name }}" required>
+        </div>
+
+        <div class="field">
+            <label>Порода</label>
+            <input type="text" name="breed" value="{{ animal.breed }}" required>
+        </div>
+
+        <div class="field">
+            <label>Вік</label>
+            <input type="number" name="age" value="{{ animal.age }}" required>
+        </div>
+
+        <div class="field">
+            <label>Притулок</label>
+            <select name="shelter_id">
+                {% for shelter in shelters %}
+                    <option value="{{ shelter.id }}" {% if shelter.id == animal.shelter_id %}selected{% endif %}>
+                        {{ shelter.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Зберегти</button>
+        <a href="{{ url_for('animals_web.view_animal', animal_id=animal.id) }}" class="btn btn-secondary">Скасувати</a>
+    </form>
+{% endblock %}

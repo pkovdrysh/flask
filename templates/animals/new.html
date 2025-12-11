@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Додати тваринку{% endblock %}
+
+{% block content %}
+    <h2>Додати тваринку</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        <div class="field">
+            <label>Ім’я</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="field">
+            <label>Порода</label>
+            <input type="text" name="breed" required>
+        </div>
+
+        <div class="field">
+            <label>Вік</label>
+            <input type="number" name="age" min="0" required>
+        </div>
+
+        <div class="field">
+            <label>Притулок</label>
+            <select name="shelter_id">
+                {% for shelter in shelters %}
+                    <option value="{{ shelter.id }}">{{ shelter.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Створити</button>
+        <a href="{{ url_for('animals_web.list_animals') }}" class="btn btn-secondary">Скасувати</a>
+    </form>
+{% endblock %}

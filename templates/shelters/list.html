@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Список притулків{% endblock %}
+
+{% block content %}
+    <div style="display:flex; justify-content: space-between; align-items: center;">
+        <h2>Список притулків</h2>
+        <a href="{{ url_for('shelters_web.create_shelter') }}" class="btn btn-primary">+ Додати притулок</a>
+    </div>
+
+    {% if shelters %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Назва</th>
+                    <th>Адреса</th>
+                    <th>Заповненість</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for shelter in shelters %}
+                <tr>
+                    <td>{{ shelter.name }}</td>
+                    <td>{{ shelter.address }}</td>
+                    <td>
+                        {{ shelter.occupied }} / {{ shelter.capacity }}
+                        {% if shelter.occupied >= shelter.capacity %}
+                            <span class="tag tag-full">немає місць</span>
+                        {% else %}
+                            <span class="tag">є місця</span>
+                        {% endif %}
+                    </td>
+                    <td class="actions">
+                        <a href="{{ url_for('shelters_web.view_shelter', shelter_id=shelter.id) }}" class="btn btn-secondary">Переглянути</a>
+                        <a href="{{ url_for('shelters_web.edit_shelter', shelter_id=shelter.id) }}" class="btn btn-primary">Редагувати</a>
+                        <form class="inline" method="post" action="{{ url_for('shelters_web.delete_shelter', shelter_id=shelter.id) }}">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Видалити притулок?')">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Поки що немає жодного притулку. Створи перший 😊</p>
+    {% endif %}
+{% endblock %}
